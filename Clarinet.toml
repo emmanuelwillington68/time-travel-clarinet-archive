@@ -1,21 +1,24 @@
 [project]
-name = "time-travel-clarinet-archive"
-description = ""
+name = 'time-travel-clarinet-archive'
+description = 'Digital preservation system that captures and reconstructs historical clarinet performances with molecular-level accuracy, allowing modern players to experience and learn from musicians across centuries.'
 authors = []
 telemetry = true
-cache_dir = "./.cache"
+cache_dir = './.cache'
+requirements = []
+[contracts.molecular-audio-reconstruction]
+path = 'contracts/molecular-audio-reconstruction.clar'
+clarity_version = 3
+epoch = 3.1
 
-# [contracts.counter]
-# path = "contracts/counter.clar"
-
+[contracts.temporal-performance-interface]
+path = 'contracts/temporal-performance-interface.clar'
+clarity_version = 3
+epoch = 3.1
 [repl.analysis]
-passes = ["check_checker"]
-check_checker = { trusted_sender = false, trusted_caller = false, callee_filter = false }
+passes = ['check_checker']
 
-# Check-checker settings:
-# trusted_sender: if true, inputs are trusted after tx_sender has been checked.
-# trusted_caller: if true, inputs are trusted after contract-caller has been checked.
-# callee_filter: if true, untrusted data may be passed into a private function without a
-# warning, if it gets checked inside. This check will also propagate up to the
-# caller.
-# More informations: https://www.hiro.so/blog/new-safety-checks-in-clarinet
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
